@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'none'; base-uri 'none'; form-action 'none'" />
+<title>Tester page</title>
+<link rel="stylesheet" href="tester.css?v=a2a9131b" />
+</head>
+<body>
+<div id="pin" class="pin">
+<header class="top">
+  <h1 id="page-title">Tester page</h1>
+  <span id="pages" class="pages" role="group" aria-label="Pages" hidden>
+    <button id="page-open" class="btn primary" type="button" aria-pressed="true">Open Issues</button>
+    <button id="page-resolved" class="btn" type="button" aria-pressed="false">Resolved Issues</button>
+  </span>
+  <span class="grow"></span>
+  <span id="searchbox" class="searchbox" hidden>
+    <label class="sr" for="search">Search items</label>
+    <input id="search" class="input search" type="search" placeholder="Search items…" autocomplete="off" />
+  </span>
+  <button id="join-link" class="btn" type="button" hidden>Join the testers</button>
+  <a id="bug-link" class="btn"target="_blank" rel="noopener noreferrer" hidden>Report a bug</a>
+  <a id="feature-link" class="btn" target="_blank" rel="noopener noreferrer" hidden>Suggest a feature</a>
+  <button id="theme" class="btn theme" type="button" title="Light" aria-label="Light">☀︎</button>
+</header>
+
+<div id="banner" class="banner">
+  <label class="build-field" for="build">Build installed:</label>
+  <input id="build" class="input" type="text" maxlength="40" autocomplete="off" spellcheck="false" />
+  <span id="build-fixed" class="build-fixed" hidden></span>
+  <span id="count" class="muted">Loading…</span>
+  <span class="grow"></span>
+  <span id="update" class="update" hidden>
+    <span id="latest" class="muted"></span>
+    <a id="download" class="btn primary" target="_blank" rel="noopener noreferrer" hidden>Download</a>
+  </span>
+</div>
+  <div id="filters" class="filters" hidden>
+    <div id="chips" class="chips" role="group" aria-label="Filter by area"></div>
+    <div id="kinds" class="kinds" role="group" aria-label="Filter by kind of change" hidden></div>
+  </div>
+</div>
+
+<main>
+  <div id="load-error" class="card" hidden>
+    <strong>Couldn't load the list.</strong>
+    <div class="muted">Try reloading the page in a moment.</div>
+  </div>
+
+  <div id="view-welcome" hidden>
+    <div class="card welcome">
+      <div id="w-ask">
+        <h2 id="welcome-title" tabindex="-1">Welcome to the <span id="w-product">this project</span> beta!</h2>
+        <div class="muted w-sub">Thanks for helping test <span id="w-long">this project</span>—your feedback directly shapes how it runs before release. Confirm your details below to get started.</div>
+        <label class="muted field-label" for="w-first"><strong>First name</strong></label>
+        <input id="w-first" class="input field" type="text" maxlength="40" autocomplete="given-name" spellcheck="false" placeholder="Your first name" />
+        <label class="muted field-label" for="w-discord"><strong>Discord handle</strong></label>
+        <input id="w-discord" class="input field" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Your Discord handle or ID" />
+        <div class="code-row">
+          <label class="muted" for="join-code">Invite code <span class="tiny">(optional)</span></label>
+          <input id="join-code" class="input code" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Leave blank if you don't have one" />
+        </div>
+        <div id="w-err" class="w-err" role="alert"></div>
+        <div class="w-q"><strong>Do you have a GitHub account?</strong></div>
+        <div class="muted">It's the best way to send your results.</div>
+        <div class="actions">
+          <button id="w-yes" class="btn primary" type="button">Yes, I do</button>
+          <button id="w-no" class="btn" type="button">No, I don't</button>
+          <span class="grow"></span>
+          <button id="w-skip" class="btn link" type="button">Skip for now</button>
+        </div>
+      </div>
+
+      <div id="w-name" hidden>
+        <div class="label-row">
+          <label class="muted" for="gh-name"><strong>GitHub name</strong></label>
+          <span class="info">
+            <button id="gh-info" class="info-btn" type="button" aria-label="About the GitHub name" aria-describedby="gh-tip">i</button>
+            <span id="gh-tip" class="tip" role="tooltip">Not a password—just your GitHub username. GitHub opens next to send your join request.</span>
+          </span>
+        </div>
+        <div class="check-row">
+          <input id="gh-name" class="input" type="text" maxlength="39" autocomplete="off" spellcheck="false" />
+          <span id="gh-check" class="check" role="status"></span>
+        </div>
+        <div class="actions after-fields">
+          <a id="join-send" class="btn primary" target="_blank" rel="noopener noreferrer" aria-disabled="true">Send join request ↗</a>
+          <button id="w-skip2" class="btn" type="button">Skip for now</button>
+          <span class="grow"></span>
+          <button id="w-back" class="btn link" type="button">← Back</button>
+        </div>
+      </div>
+
+      <div id="w-nogh" hidden>
+        <div class="muted"><strong>No problem.</strong> It's free.</div>
+        <div class="step">
+          <b class="step-n">1.</b>
+          <a id="gh-signup" class="btn primary" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">Create a GitHub account ↗</a>
+          <span class="tiny">Opens in a new tab.</span>
+        </div>
+        <div class="step">
+          <b class="step-n">2.</b>
+          <button id="w-created" class="btn" type="button">I've created my account</button>
+          <span class="tiny">Return here once your GitHub account is ready.</span>
+        </div>
+        <hr class="divider" />
+        <div class="muted"><strong>Prefer Discord?</strong> Send your results there instead.</div>
+        <div class="d-copy after-fields"><button id="copy-join" class="btn" type="button">Copy my join message</button><span id="copied-join" class="tiny" role="status"></span></div>
+        <div id="discord-line" class="discord-line muted"></div>
+        <div class="actions d-sent">
+          <button id="w-sent" class="btn primary away" type="button" tabindex="-1">I've sent it</button>
+          <span class="grow"></span>
+          <button id="w-back2" class="btn link" type="button">← Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-list">
+    <div id="join-note" class="quiet join-note" role="status" hidden>
+      <span>Join request opened on GitHub. Press <strong>Submit new issue</strong> there to finish.</span>
+      <span class="grow"></span>
+      <button id="join-done" class="btn" type="button">Done</button>
+    </div>
+    <section id="tester-note" class="card tnote" aria-label="Note to testers" hidden>
+      <strong id="tnote-head" class="tnote-head" hidden>Note for this build</strong>
+      <button id="tnote-toggle" class="tnote-toggle" type="button" aria-controls="tnote-body">▸</button>
+      <div id="tnote-body" class="tnote-body"></div>
+    </section>
+
+    <div id="empty" class="card" hidden>
+      <strong>Nothing to test right now.</strong>
+      <div class="muted">Everything in the latest build has been checked. Thanks! A new list shows up here with the next test build.</div>
+    </div>
+
+    <div id="empty-resolved" class="card" hidden>
+      <strong>Nothing resolved yet.</strong>
+      <div class="muted">Fixes show up here once a test build has them.</div>
+    </div>
+
+    <div id="has-items" hidden>
+      <p class="muted">Mark what works. Use <strong>Idea</strong> for suggestions, and <strong>Issue</strong> on anything that doesn't.</p>
+      <div id="list" class="cards"></div>
+      <p id="nomatch" class="muted" hidden>No items match. Try another area or search.</p>
+    </div>
+  </div>
+
+  <div id="view-send" hidden>
+    <h2 id="send-title" tabindex="-1">Send my results</h2>
+    <div id="gh-section" class="card">
+      <div class="muted"><strong>With a GitHub account:</strong> your results open as a report on GitHub. You still press <strong>Submit new issue</strong> there; this page can't tell if you did.</div>
+      <div class="actions">
+        <a id="open-gh" class="btn primary" target="_blank" rel="noopener noreferrer">Open my report on GitHub</a>
+        <button id="copy-results" class="btn primary" type="button" hidden>Copy results</button>
+        <a id="gh-open-new" class="btn" target="_blank" rel="noopener noreferrer" hidden>Open a new test report</a>
+        <span id="copied-gh" class="tiny" role="status"></span>
+      </div>
+      <div id="too-long" class="muted"></div>
+    </div>
+    <div class="card">
+      <div class="muted"><strong>No GitHub account:</strong> copy a short summary and paste it in Discord.</div>
+      <div class="actions">
+        <button id="copy-discord" class="btn" type="button">Copy results for Discord</button>
+        <span id="copied-discord" class="tiny" role="status"></span>
+      </div>
+    </div>
+    <div class="warnline">⚠️ GitHub reports are public and show your GitHub name. Don't paste keys, personal details or logs with secrets.</div>
+    <div class="actions">
+      <button id="submitted" class="btn primary" type="button" title="Hides what you sent from the list.">I've submitted</button>
+      <button id="back" class="btn ghost" type="button">Back to the list</button>
+    </div>
+  </div>
+</main>
+
+<footer id="bar" class="bar" hidden>
+  <span id="counts" class="muted" role="status">Works 0 · Issue 0</span>
+  <span class="grow"></span>
+  <button id="send" class="btn primary" type="button">Send my results</button>
+</footer>
+
+<script src="note.js?v=a2a9131b"></script>
+<script src="tester.js?v=a2a9131b"></script>
+</body>
+</html>
