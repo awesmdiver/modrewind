@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+logs/
+*.log
+!tests/fixtures/**/*.log
+.env
+*.pem
+*.dmp
+# The app's own data folder (history copy, marks, notes) and the helper build
+/data/
+/helper/bin/
+/helper/build/

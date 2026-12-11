@@ -1,0 +1,8 @@
+{"seq":1,"t":"2026-11-21T10:00:00.000Z","event":"run_started","schema":1,"plugin_version":"1.0.0","pid":2001,"game_version":"1.5.97.0","runtime":"SE","game_path":"C:\\Games\\Skyrim\\SkyrimSE.exe","skse_version":"2.0.20.0","heartbeat_s":5,"stop_after_s":10,"slow_load_s":60}
+{"seq":2,"t":"2026-11-21T10:00:30.000Z","event":"main_menu","count":1}
+{"seq":3,"t":"2026-11-21T10:01:00.000Z","event":"save_loaded","save":"Save 9","ok":true}
+{"seq":4,"t":"2026-11-21T10:05:00.000Z","event":"heart
+{"seq":5,"t":"2026-11-21T10:06:00.000Z","event":"save_made","save":"Save 10"}
+{"seq":6,"t":"2026-11-21T10:07:00.000Z","event":"quit_started","via":"quit_game_flag"}
+{"seq":7,"t":"2026-11-21T10:07:01.000Z","event":"clean_quit"}
+{"seq":8,"t":"2026-11-21T10:07:01.500Z","event":"process_ex

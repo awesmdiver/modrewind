@@ -1,0 +1,8 @@
+{
+  "note": "Names are CommonLibSSE-NG's (MIT) for these Address Library ids, which are AE (1.6) ids.",
+  "game": "1.6",
+  "functions": {
+    "14018": "TESFile::Duplicate",
+    "14552": "TESDescription::GetDescription"
+  }
+}

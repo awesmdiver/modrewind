@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModRewind</title>
+<!-- Applies the saved dark/light choice before the stylesheet is read, so the page never flashes the wrong theme.
+     A file, not inline script: the page policy allows our own files only. -->
+<script src="theme-boot.js"></script>
+<link rel="icon" href="icons/modrewind.svg" type="image/svg+xml">
+<link rel="icon" href="icons/modrewind.ico" sizes="16x16 24x24 32x32 48x48 64x64 256x256">
+<link rel="icon" href="icons/modrewind-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="top">
+    <div class="title-row">
+      <h1 class="brand"><img class="mark" src="icons/modrewind.svg" alt="" width="26" height="26">ModRewind<span class="app-version" id="appVersion"></span></h1>
+      <div class="top-links">
+        <a class="ev" href="#" id="help">Help</a>
+        <a class="ev" href="#" id="sendLogs">Send logs</a>
+      </div>
+    </div>
+    <div class="top">
+      <p class="sub">Your mod changes and game runs. Newest first.</p>
+      <div class="actions">
+        <input type="search" id="find" placeholder="Find a mod" aria-label="Find a mod">
+        <button class="btn p" id="undoGood" type="button">Undo to last good run</button>
+      </div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Show">
+      <span class="flabel">Show:</span>
+      <button class="chip" type="button" data-show="all">All</button>
+      <button class="chip" type="button" data-show="mod">Mod changes</button>
+      <button class="chip" type="button" data-show="version">Updates and rollbacks</button>
+      <button class="chip" type="button" data-hide="moves">Hide plugin moves</button>
+    </div>
+    <p class="reason" id="undoReason" hidden></p>
+    <div id="checks"></div>
+  </div>
+  <div class="card" id="firstSteps" hidden></div>
+  <div class="card" id="history"></div>
+  <div class="card" id="why" hidden></div>
+  <footer class="foot-bar">
+    <a class="ev" href="#" id="credits">Credits</a>
+    <label>Theme
+      <select id="theme" aria-label="Theme">
+        <option value="system">Same as Windows</option>
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+      </select>
+    </label>
+  </footer>
+</div>
+<div id="modal" hidden></div>
+<!-- The Vortex Bridge steps, word for word from Vortex Collection Tools (bridgeInstallMethodsTpl and
+     bridgeOutdatedBodyTpl in its web/public/index.html), shown in a pop-up (app.js openBridgeSteps). The installer
+     shows the same steps (installer/modrewind.iss). -->
+<template id="bridgeInstallTpl">
+  <p>Vortex Bridge is a Vortex extension (not a mod) for tracking and undoing your mod changes.</p>
+  <p><strong>Method 1: Through Vortex (Recommended)</strong></p>
+  <ol>
+    <li>In Vortex, click <strong>Home</strong>, then <strong>Extensions</strong>.</li>
+    <li>Drag <code>vortex-bridge.zip</code> onto the <strong>Drop File(s)</strong> box at the bottom of the page.</li>
+    <li>Restart Vortex.</li>
+  </ol>
+  <p><strong>Method 2: Manual</strong></p>
+  <ol>
+    <li>Extract <code>vortex-bridge.zip</code> into its own folder.</li>
+    <li>Copy the <code>vortex-bridge</code> folder into <code>%APPDATA%\Vortex\plugins\</code> and overwrite the existing files.</li>
+    <li>Restart Vortex.</li>
+  </ol>
+</template>
+<template id="bridgeUpdateTpl">
+  <p class="bridge-versions"></p>
+  <p class="bridge-until">Until you update it, ModRewind can't keep your change history.</p>
+  <p><strong>How to update.</strong> Remove the old Vortex Bridge before you install the new one. If you add the new one on top, Vortex shows both until it restarts, and removing the older one then removes the new one too.</p>
+  <p><code>vortex-bridge.zip</code> is in <span class="bridge-zip-where">your ModRewind folder</span>.</p>
+  <p><strong>Method 1: Through Vortex (Recommended)</strong></p>
+  <ol>
+    <li>In Vortex, click <strong>Home</strong>, then <strong>Extensions</strong>.</li>
+    <li>Find <strong>Vortex Bridge</strong> and click <strong>Remove</strong>.</li>
+    <li>Restart Vortex to finish removing it.</li>
+    <li>Click <strong>Home</strong>, then <strong>Extensions</strong> again.</li>
+    <li>Drag <code>vortex-bridge.zip</code> onto the <strong>Drop File(s)</strong> box at the bottom of the page.</li>
+    <li>Restart Vortex to finish installing it.</li>
+  </ol>
+  <p><strong>Method 2: Manual</strong></p>
+  <ol>
+    <li>If you added the old one through Vortex, remove it there first.</li>
+    <li>Close Vortex.</li>
+    <li>Extract <code>vortex-bridge.zip</code> into its own folder.</li>
+    <li>Copy the <code>vortex-bridge</code> folder into <code>%APPDATA%\Vortex\plugins\</code> and overwrite the existing files.</li>
+    <li>Start Vortex.</li>
+  </ol>
+</template>
+<script src="history-filters.js"></script>
+<script src="history-groups.js"></script>
+<script src="app.js"></script>
+<script src="see-why.js"></script>
+<script src="send-logs.js"></script>
+<script src="help.js"></script>
+<script src="page-open.js"></script>
+</body>
+</html>

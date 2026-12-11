@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#17181d"/>
+  <!-- The M: a rewind circle that runs on into the M's middle and right strokes -->
+  <path d="M117 191.5 H94.5 A63.5 63.5 0 0 1 94.5 64.5 A63.5 63.5 0 0 1 139.4 83.1 L172 144.5 L219.5 64.5 V194.5"
+        fill="none" stroke="#6ea0ff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rewind button inside the circle -->
+  <path d="M64 128 L96 108 V148 Z M92 128 L124 108 V148 Z"
+        fill="#6ea0ff" stroke="#6ea0ff" stroke-width="6" stroke-linejoin="round"/>
+  <!-- The last good game -->
+  <circle cx="150.5" cy="192" r="12.5" fill="#4caf6a"/>
+</svg>

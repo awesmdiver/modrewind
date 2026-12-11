@@ -1,0 +1,22 @@
+{
+  "name": "modrewind",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "Remembers every mod change and how each game run went, so you can find the trouble and get back to playing.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/test-*.js",
+    "build:helper": "node helper/build.js",
+    "refresh:crash-catalogue": "node tools/refresh-crash-catalogue.js",
+    "package:game-plugin": "node scripts/package-game-plugin.js",
+    "build:bridge-zip": "node scripts/build-bridge-zip.js",
+    "build:installer": "node scripts/build-installer.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

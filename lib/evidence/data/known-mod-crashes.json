@@ -1,0 +1,19 @@
+{
+  "about": "Crashes in mods that ModRewind has worked out itself. See lib/evidence/mod-crashes.js for what every entry must match, and TECHNICAL.md for what must be proven before one is added.",
+  "crashes": [
+    {
+      "id": "skyrimnet-1.4.2-getallmessages",
+      "module": "SkyrimNet.dll",
+      "version": "1.4.2",
+      "builds": [{ "timestamp": 1796577072, "size": 75104256 }],
+      "error": { "code": "0xC0000409", "fastFail": 5 },
+      "frame": "0x36DC93",
+      "function": "SkyrimNet::Skyrim::Utils::GetAllMessages",
+      "gameFunction": 14552,
+      "otherThreads": 1,
+      "title": "Possible issue with SkyrimNet 1.4.2.",
+      "text": "It builds its list of in-game messages in several places at once, and that can crash the game. Check for a newer SkyrimNet.",
+      "notes": "Worked out from reading crash dumps (2026-12-10)."
+    }
+  ]
+}

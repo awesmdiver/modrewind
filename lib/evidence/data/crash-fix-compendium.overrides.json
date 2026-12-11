@@ -1,0 +1,31 @@
+{
+  "about": "Corrections to what tools/refresh-crash-catalogue.js reads from a Crash Fix Compendium page by itself. addAddresses: a faulting place the page states in words. removeAddresses: an address on the page that is not where the crash happens. needs: an address too common to match on its own; the crash report's text has to hold one of anyOf. Each one cites the page sentence it comes from.",
+  "fixes": {
+    "ShadowMapStackAlign": {
+      "addAddresses": [{ "module": "EngineFixes.dll", "offset": "0xF2084", "note": "\"faulting module EngineFixes.dll, exception 0xc0000005 (offset 0xF2084 in Engine Fixes 7.0.19)\"" }]
+    },
+    "IsInCombat": {
+      "needs": [{ "offsets": ["0xCC90CF"], "anyOf": ["GetDisplayFullName"], "note": "\"under TESObjectREFR::GetDisplayFullName\"; \"That address alone is not conclusive. It is the game's generic read lock\"" }]
+    },
+    "FreeCamera": {
+      "needs": [{ "offsets": ["0xCC90CF"], "anyOf": ["CombatGroup"], "note": "\"The log names PlayerCharacter, CombatGroup, or both. The first address alone is not conclusive\" (PlayerCharacter is in many other reports, so it is not enough here)" }]
+    },
+    "UnequipWalk": {
+      "needs": [{ "offsets": ["0xCC90CF", "0x15F0D8"], "anyOf": ["VisitWornItems", "-> 16096+"], "note": "\"below ExtraDataList::IsWorn (11696) and VisitWornItems\"; VisitWornItems is Address Library 16096" }]
+    },
+    "StaleItemRows": {
+      "needs": [{ "offsets": ["0x17933D", "0x15502D"], "anyOf": ["Inventory3DManager"], "note": "\"with the hovered item and Inventory3DManager among the objects\"" }]
+    },
+    "PackFreedObject": {
+      "removeAddresses": [{ "module": "po3_PapyrusExtender.dll", "offset": "0x130822", "note": "\"as the caller\": not where it crashes" }],
+      "needs": [{ "offsets": ["0x9A1DAC", "0x9A1DB2"], "anyOf": ["PackHandle", "FunctionArguments<", "po3_PapyrusExtender.dll+0130822"], "note": "\"SkyrimSE.exe+09A1DAC by itself only indicates an invalid pointer reaching GetHandleForObject\"" }]
+    },
+    "RaceMenuOverlayRoot": {
+      "removeAddresses": [{ "module": "SkyrimSE.exe", "offset": "0x6D356F", "note": "\"inside skee64.dll above Job_Post_process\": a job's frame under the crash, not the crash" }]
+    },
+    "RaceMenuTextureSet": {
+      "removeAddresses": [{ "module": "SkyrimSE.exe", "offset": "0x1782A90", "note": "\"TESTexture's vtable\" in RAX: data, not code" }],
+      "needs": [{ "offsets": ["0x3271A0"], "anyOf": ["TESTexture"], "note": "\"TESTexture* in RCX\"" }]
+    }
+  }
+}

@@ -1,0 +1,754 @@
+{
+  "about": "Known crashes from Crash Fix Compendium by Yuof (https://github.com/Yuof/CrashFixCompendium), GPL-3.0-or-later. The keys, the plain lines (from its README's fix table) and the signs (from the start of each docs page) are taken from that project; made by tools/refresh-crash-catalogue.js. See THIRD-PARTY-NOTICES.md.",
+  "source": "https://github.com/Yuof/CrashFixCompendium",
+  "commit": "ae6af423cc8a39f2c263bf2f5319b9eb14920407",
+  "committedAt": "2026-12-10T13:11:40+01:00",
+  "takenOn": "2026-12-10",
+  "fixes": [
+    {
+      "key": "AudioFormat",
+      "line": "A sound file the game can't read (32-bit float, ADPCM, an .mp3 renamed) or whose header says 0 channels: XAudio2 gets a voice with 0 channels.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/AudioFormat.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "XAudio2_7.dll",
+          "offset": "0x25181"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xCC2080",
+          "id": 68044,
+          "idDelta": "0x50"
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "BSXAudio2DataSrc",
+        "BSXAudio2GameSound",
+        "BSAudioManagerThread"
+      ]
+    },
+    {
+      "key": "DecalVertexTable",
+      "line": "A footprint, blood or hit mark lands on a mesh with unused vertices, and the game makes its table for the mesh's vertices too small.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/DecalVertexTable.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xE53F5D",
+          "id": 77482,
+          "idDelta": "0xFD"
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "BSTriShape",
+        "BSTempEffectSimpleDecal",
+        "BSTempEffectSimpleDecal::Initialize"
+      ]
+    },
+    {
+      "key": "DetectionListener",
+      "line": "A crash when an NPC reacts to someone it detects, typically by starting a fight.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/DetectionListener.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x7AF998",
+          "id": 42710,
+          "idDelta": "0x168"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x7AF954",
+          "id": 42710,
+          "idDelta": "0x124"
+        }
+      ],
+      "registers": [],
+      "exceptions": [
+        "EXCEPTION_ACCESS_VIOLATION"
+      ],
+      "names": [
+        "ActorKnowledge::DispatchDetectionListeners",
+        "BSTArray",
+        "DispatchDetectionListeners"
+      ]
+    },
+    {
+      "key": "DisabledAttacker",
+      "line": "Precision 2.0.6: an attacker disabled or removed in the middle of a swing.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/DisabledAttacker.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x70DB20",
+          "id": 39806,
+          "idDelta": "0x0"
+        }
+      ],
+      "registers": [
+        {
+          "register": "RCX",
+          "value": "0x0"
+        }
+      ],
+      "exceptions": [],
+      "names": [
+        "PendingHit::Run",
+        "HitRefs::Update",
+        "AttackCollisions::Update"
+      ]
+    },
+    {
+      "key": "FootIkRaycast",
+      "line": "More than 50 characters are loaded nearby, and the game moves its foot-IK table to a bigger block while other characters' animation still uses the old one.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/FootIkRaycast.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xA8497F",
+          "id": 56978,
+          "idDelta": "0xDF"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x5434A0",
+          "id": 32745,
+          "idDelta": "0x20"
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "BGSFootIkRaycastInterfaceDB",
+        "hkbFootIkDriver"
+      ]
+    },
+    {
+      "key": "FreeCamera",
+      "line": "The player's combat group updated on two threads while the free camera is on.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/FreeCamera.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xCC90CF",
+          "needs": [
+            "CombatGroup"
+          ],
+          "id": 68233,
+          "idDelta": "0xF"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x83D0CD",
+          "id": 46872,
+          "idDelta": "0x5D"
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "PlayerCharacter::UpdateInFreeCamera",
+        "CombatGroup::RemoveMember",
+        "PlayerCharacter",
+        "CombatGroup"
+      ]
+    },
+    {
+      "key": "IsInCombat",
+      "line": "IsInCombat asked about an object during a console command.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/IsInCombat.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xCC90CF",
+          "needs": [
+            "GetDisplayFullName"
+          ],
+          "id": 68233,
+          "idDelta": "0xF"
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "IsInCombat",
+        "TESObjectREFR::GetDisplayFullName"
+      ]
+    },
+    {
+      "key": "NifStringIndex",
+      "line": "A mesh in which a block names a string past the end of the file's string list: the game reads whatever follows the list as the string.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/NifStringIndex.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xCEC826",
+          "id": 69166,
+          "idDelta": "0x6"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xCEC83E",
+          "id": 69166,
+          "idDelta": "0x1E"
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "BSFixedString",
+        "NiObjectNET::LoadBinary"
+      ]
+    },
+    {
+      "key": "PackFreedObject",
+      "line": "A crash when a plugin hands Papyrus an object the game has already freed, typically a queued hit, projectile or kill event from powerofthree's Papyrus Extender.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/PackFreedObject.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x9A1DAC",
+          "needs": [
+            "PackHandle",
+            "FunctionArguments<",
+            "po3_PapyrusExtender.dll+0130822"
+          ],
+          "id": 53508,
+          "idDelta": "0x6C"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x9A1DB2",
+          "needs": [
+            "PackHandle",
+            "FunctionArguments<",
+            "po3_PapyrusExtender.dll+0130822"
+          ],
+          "id": 53508,
+          "idDelta": "0x72"
+        }
+      ],
+      "registers": [
+        {
+          "register": "R12",
+          "value": "0x3D"
+        },
+        {
+          "register": "RBX",
+          "value": "0xFFFF00000000"
+        }
+      ],
+      "exceptions": [
+        "EXCEPTION_ACCESS_VIOLATION"
+      ],
+      "names": [
+        "OnProjectileHit",
+        "OnHitEx",
+        "OnWeaponHit",
+        "PackHandle",
+        "HandlePolicy::GetHandleForObject",
+        "RE::BSScript::PackHandle",
+        "ObjectReference",
+        "GetHandleForObject"
+      ]
+    },
+    {
+      "key": "PathFollowerRace",
+      "line": "A crash during fast travel or while far-away NPCs move.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/PathFollowerRace.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x11BCBB0",
+          "id": 90989,
+          "idDelta": "0x10"
+        }
+      ],
+      "registers": [
+        {
+          "register": "RCX",
+          "value": "0x0"
+        }
+      ],
+      "exceptions": [],
+      "names": [
+        "MovementAgentPathFollowerVirtual::Update",
+        "MovementAgentPathFollowerVirtual",
+        "ProcessLists::UpdateLowActorBatch",
+        "ProcessLists::UpdateNonHighActors",
+        "PlayerCharacter::ExecuteCellTransition"
+      ]
+    },
+    {
+      "key": "PathIdle",
+      "line": "An NPC saved while waiting to play a start, stop or turn animation crashes the save on load.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/PathIdle.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xCEC680",
+          "id": 69162,
+          "idDelta": "0x0"
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "MovementAgentPathFollowerStandard",
+        "MovementMessagePlayIdle",
+        "PathFollowerStatePlayIdle"
+      ]
+    },
+    {
+      "key": "RaceMenuOverlayRoot",
+      "line": "RaceMenu 0.4.19.9 to 0.4.20 and 0.5.0.0-beta: a crash when adding or resetting body overlays on an actor.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/RaceMenuOverlayRoot.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "skee64.dll",
+          "offset": "0xD9830"
+        },
+        {
+          "module": "skee64.dll",
+          "offset": "0x194822"
+        },
+        {
+          "module": "skee64.dll",
+          "offset": "0xD47E2"
+        },
+        {
+          "module": "skee64.dll",
+          "offset": "0x18B08D"
+        }
+      ],
+      "registers": [
+        {
+          "register": "RSI",
+          "value": "0x0"
+        },
+        {
+          "register": "RDI",
+          "value": "0x0"
+        },
+        {
+          "register": "RCX",
+          "value": "0x0"
+        }
+      ],
+      "exceptions": [
+        "EXCEPTION_ACCESS_VIOLATION"
+      ],
+      "names": [
+        "SKSETaskInstallOverlay",
+        "SKSETaskRevertOverlay",
+        "NiNode::GetObjectByName",
+        "SKSETaskUpdateOverlays",
+        "BSTriShape",
+        "SKSETaskRevertOverlays"
+      ]
+    },
+    {
+      "key": "RaceMenuTextureSet",
+      "line": "RaceMenu 0.5.0.0-beta: a crash when re-applying a TextureSet override.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/RaceMenuTextureSet.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x3271A0",
+          "needs": [
+            "TESTexture"
+          ],
+          "id": 21361,
+          "idDelta": "0xE0"
+        }
+      ],
+      "registers": [],
+      "exceptions": [
+        "EXCEPTION_ACCESS_VIOLATION"
+      ],
+      "names": [
+        "QueueSetTextureSet",
+        "BGSTextureSet",
+        "BSTextureSet",
+        "BGSTextureSet::ToShaderTextureSet",
+        "TESTexture",
+        "BSTaskPool::HandleTask",
+        "TextureSet"
+      ]
+    },
+    {
+      "key": "RagdollWorldLock",
+      "line": "The game switches an NPC's ragdoll joint on or off before that joint is in the physics world.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/RagdollWorldLock.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xB6AA54",
+          "id": 62288,
+          "idDelta": "0x4"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xB47887",
+          "id": 61581,
+          "idDelta": "0x17"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xAAD7BF",
+          "id": 58291,
+          "idDelta": "0xBDF"
+        }
+      ],
+      "registers": [
+        {
+          "register": "RDX",
+          "value": "0x0"
+        }
+      ],
+      "exceptions": [],
+      "names": [
+        "hkbRagdollDriver",
+        "hkpConstraintInstance",
+        "hkpWorld"
+      ]
+    },
+    {
+      "key": "SandboxLocation",
+      "line": "An NPC starts a random conversation after the marker it sandboxes around was deleted.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/SandboxLocation.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x70A2EE",
+          "id": 39736,
+          "idDelta": "0x13E"
+        }
+      ],
+      "registers": [
+        {
+          "register": "RAX",
+          "value": "0x0"
+        }
+      ],
+      "exceptions": [],
+      "names": [
+        "TryStartRandomScene",
+        "RunPackageStepHigh"
+      ]
+    },
+    {
+      "key": "ShadowMapStackAlign",
+      "line": "Engine Fixes 7.0.15 to the 7.0.21 beta and alandtse's fork before 7.16.2: its ShadowMap fix runs with a misaligned stack.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/ShadowMapStackAlign.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "EngineFixes.dll",
+          "offset": "0xF2084",
+          "note": "\"faulting module EngineFixes.dll, exception 0xc0000005 (offset 0xF2084 in Engine Fixes 7.0.19)\""
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": []
+    },
+    {
+      "key": "ShoutEmptyWord",
+      "line": "The unlock key in the Magic menu on a shout with fewer than three words: the game steps into an empty word slot.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/ShoutEmptyWord.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x93BA03",
+          "id": 52028,
+          "idDelta": "0x383"
+        }
+      ],
+      "registers": [
+        {
+          "register": "R14",
+          "value": "0x0"
+        }
+      ],
+      "exceptions": [],
+      "names": [
+        "MagicMenu",
+        "MagicMenu::ProcessMessage"
+      ]
+    },
+    {
+      "key": "SkinnedDecal",
+      "line": "Two hits give one tree or actor its first decals at the same moment.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/SkinnedDecal.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xD1EEFE",
+          "id": 70322,
+          "idDelta": "0xBE"
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "BGSDecalNode",
+        "NiNode::AttachChild",
+        "BGSDecalManager::ApplyDecal"
+      ]
+    },
+    {
+      "key": "SkseStackLookup",
+      "line": "A save while a script holds a ModEvent, UICallback or SpawnerTask handle.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/SkseStackLookup.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "skse64_1_6_1170.dll",
+          "offset": "0x5D51F"
+        },
+        {
+          "module": "skse64_1_6_1170.dll",
+          "offset": "0x5D626"
+        }
+      ],
+      "registers": [
+        {
+          "register": "RAX",
+          "value": "0x80000003"
+        }
+      ],
+      "exceptions": [
+        "EXCEPTION_ACCESS_VIOLATION"
+      ],
+      "names": [
+        "ModEvent",
+        "UICallback",
+        "SpawnerTask",
+        "SKSEPersistentObjectStorage"
+      ]
+    },
+    {
+      "key": "StaleItemRows",
+      "line": "A crash when an item is hovered or taken in the inventory, container, barter or gift menu.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/StaleItemRows.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x17933D",
+          "needs": [
+            "Inventory3DManager"
+          ],
+          "id": 12329,
+          "idDelta": "0xED"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x15502D",
+          "needs": [
+            "Inventory3DManager"
+          ],
+          "id": 11592,
+          "idDelta": "0x9D"
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "ContainerMenu",
+        "InventoryMenu",
+        "BarterMenu",
+        "GiftMenu",
+        "ExtraDataList",
+        "Inventory3DManager::LoadInventoryItem",
+        "Inventory3DManager",
+        "ExtraDataList::GetExtraData",
+        "ExtraDataList_CopyInventoryExtras",
+        "UnequipItem",
+        "DropObject",
+        "RemoveAllItems",
+        "InventoryChanges::RemoveItem"
+      ]
+    },
+    {
+      "key": "StartupHook",
+      "line": "An SKSE mod installs a hook while the start-up loading screen runs.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/StartupHook.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xCD8FC0",
+          "id": 68617,
+          "idDelta": "0x80"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xFA508F",
+          "id": 82084,
+          "idDelta": "0x18F"
+        }
+      ],
+      "registers": [],
+      "exceptions": [
+        "EXCEPTION_BREAKPOINT"
+      ],
+      "names": []
+    },
+    {
+      "key": "TrapBodyEntry",
+      "line": "A trap (falling rocks, a spike bed) disabled or moved by a script while it touches someone.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/TrapBodyEntry.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x3FF101",
+          "id": 26034,
+          "idDelta": "0x1C1"
+        }
+      ],
+      "registers": [
+        {
+          "register": "RAX",
+          "value": "0x0"
+        }
+      ],
+      "exceptions": [],
+      "names": [
+        "SetPosition",
+        "TrapEntry",
+        "TESTrapListener",
+        "TrapTargetEntry",
+        "MoveTo"
+      ]
+    },
+    {
+      "key": "TrespassPursue",
+      "line": "A house or shop owner starts escorting someone out and the escort reads a setting the game never set.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/TrespassPursue.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x475A23",
+          "id": 28969,
+          "idDelta": "0x283"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x454CEF",
+          "id": 28181,
+          "idDelta": "0x12F"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x454CF3",
+          "id": 28181,
+          "idDelta": "0x133"
+        }
+      ],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "Actor::InitiateTrespassPursuePackage",
+        "BGSProcedurePursue",
+        "BGSPackageDataBool"
+      ]
+    },
+    {
+      "key": "UIMessageQueue",
+      "line": "Two threads queue a menu message at once and release its name twice.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/UIMessageQueue.md",
+      "game": "1.6.1170",
+      "faults": [],
+      "registers": [],
+      "exceptions": [],
+      "names": [
+        "UIMessageQueue::AddMessage",
+        "ProcessCommands",
+        "BSFixedString"
+      ]
+    },
+    {
+      "key": "UnequipWalk",
+      "line": "A crash or freeze when a script or the console unequips an actor's items, or when a mod such as Skyrim Outfit System SE Revived unequips conflicting armor during an equip.",
+      "link": "https://github.com/Yuof/CrashFixCompendium/blob/main/docs/UnequipWalk.md",
+      "game": "1.6.1170",
+      "faults": [
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x231AF8",
+          "id": 16096,
+          "idDelta": "0x58"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x231AE5",
+          "id": 16096,
+          "idDelta": "0x45"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0xCC90CF",
+          "needs": [
+            "VisitWornItems",
+            "-> 16096+"
+          ],
+          "id": 68233,
+          "idDelta": "0xF"
+        },
+        {
+          "module": "SkyrimSE.exe",
+          "offset": "0x15F0D8",
+          "needs": [
+            "VisitWornItems",
+            "-> 16096+"
+          ],
+          "id": 11696,
+          "idDelta": "0x38"
+        }
+      ],
+      "registers": [
+        {
+          "register": "RBX",
+          "value": "0x8000000000000000"
+        }
+      ],
+      "exceptions": [],
+      "names": [
+        "InventoryChanges::VisitWornItems",
+        "VisitWornItems",
+        "ActorEquipManager::UnequipAll",
+        "InventoryChanges::UnequipItemSlot",
+        "papyrus::Actor::UnequipAll",
+        "BSReadWriteLock::LockForRead",
+        "ExtraDataList::IsWorn",
+        "LockForRead",
+        "IsWorn"
+      ]
+    }
+  ]
+}

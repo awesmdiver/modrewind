@@ -1,0 +1,77 @@
+{
+  "source": "Phostwood's Crash Analyzer",
+  "sourceUrl": "https://github.com/Phostwood/crash-analyzer",
+  "pageUrl": "https://phostwood.github.io/crash-analyzer/skyrim.html",
+  "licence": "GPL-3.0",
+  "commit": "6bd9962f680a97c40e8f93eebc2b63db0d4a5cb2",
+  "takenOn": "2026-12-05",
+  "taken": "Which signs name a kind of crash, from js/diagnoses.js: checkForObjectReferenceNone, analyzeCoTDivideByZeroCrash (its divide-by-zero sign), analyzeStringsCrash, analyzeBGSSaveLoadManagerIssue, analyzeA0D789Crash. The signs are Phostwood's; the plain words, the keys and the matching code are ours. Fix steps, mod links and anything that needs data ModRewind does not read (environment, antivirus, drivers) were not taken. Two signs are read more narrowly here: the save and load manager only outside the raw stack, and A0D789 only as the game's own offset.",
+  "types": [
+    {
+      "key": "object-reference-none",
+      "technical": "Object Reference: None",
+      "headline": "A mod pointed at something that isn't there",
+      "sentences": [
+        "Skyrim tried to use an object that doesn't exist. It is one of the most common crashes.",
+        "The usual causes are a wrong load-order rule, a missing patch, or a mod for the wrong game version."
+      ],
+      "short": "a missing object",
+      "meaning": "The crash report says an object in the world or a place has no object behind it.",
+      "explain": "Skyrim keeps a list of every object in the world: each tree, chair, door and character. This crash means a mod asked for one of them and the list had nothing there. That usually happens when a mod or patch was left out, loaded in the wrong order, or made for another version of the game.",
+      "signs": { "reportText": ["object reference:\\s*none"] },
+      "names": "files"
+    },
+    {
+      "key": "divide-by-zero",
+      "technical": "EXCEPTION_INT_DIVIDE_BY_ZERO",
+      "headline": "A number was divided by zero",
+      "sentences": [
+        "Something in the game or a mod worked out a sum it can't do.",
+        "It is usually one mod's own mistake, often a weather or world mod."
+      ],
+      "short": "a divide by zero",
+      "meaning": "The crash report's first error line is a division by zero.",
+      "explain": "Dividing by zero has no answer, so the program stops. The code that did it is the one to look at first.",
+      "signs": { "exception": ["EXCEPTION_INT_DIVIDE_BY_ZERO"] }
+    },
+    {
+      "key": "strings-file",
+      "technical": ".STRINGS",
+      "headline": "Skyrim couldn't read its text files",
+      "sentences": [
+        "The game looked for a line of its own text and the file wasn't readable.",
+        "A common cause is an odd character in the language setting of the game's settings file."
+      ],
+      "short": "a text-file problem",
+      "meaning": "The crash report names a .STRINGS file together with the quest manager and the player.",
+      "explain": "Skyrim keeps its dialogue and menu text in files called strings files. If the language setting holds a character it doesn't expect, it can't find them and stops.",
+      "signs": { "above": ["\\.STRINGS"], "all": ["BGSStoryManagerBranchNode", "PlayerCharacter"] }
+    },
+    {
+      "key": "save-load",
+      "technical": "BGSSaveLoadManager",
+      "headline": "Skyrim stopped while saving or loading",
+      "sentences": [
+        "The game's save and load code was running when it crashed.",
+        "A save made with missing or changed mods is a common cause."
+      ],
+      "short": "a save or load problem",
+      "meaning": "The crash report names the game's save and load manager.",
+      "explain": "When you save or load, Skyrim reads and writes everything the game is keeping track of. A crash here often points at the save itself, or at a mod the save still depends on.",
+      "signs": { "reportText": ["BGSSaveLoadManager"], "notFromStack": true }
+    },
+    {
+      "key": "a0d789",
+      "technical": "A0D789",
+      "headline": "A known crash in the game itself",
+      "sentences": [
+        "The crash happened at a place in Skyrim's own code that is known to fail now and then.",
+        "Reloading usually gets past it, and a small patch makes it less likely."
+      ],
+      "short": "a known game crash",
+      "meaning": "The crash report's first error line names A0D789.",
+      "explain": "This is a weak spot in the game's own code, not one mod's fault. It can show up with many different mods.",
+      "signs": { "errorLine": ["SkyrimSE\\.exe\\+(?:0x)?0*A0D789\\b"] }
+    }
+  ]
+}

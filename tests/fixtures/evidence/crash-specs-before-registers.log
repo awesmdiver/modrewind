@@ -1,0 +1,39 @@
+CRASH TIME: 2026-12-05 22:01:32
+Skyrim SSE v1.6.1170
+CrashLoggerSSE v1-27-0-0
+
+Unhandled exception "EXCEPTION_ACCESS_VIOLATION" at 0x7FF700112233 SkyrimSE.exe+1B2C3D	mov rax, [rcx]
+Exception Flags: 0x00000000 (Continuable)
+
+CALL STACK ([P]robable / [S]tack scan):
+	[ 0][P] 0x7FF700112233 SkyrimSE.exe+1B2C3D -> 1234+0xF	mov rax, [rcx]
+	[ 1][P] 0x7FF700223344 SkyrimSE.exe+2C3D4E -> 2345+0x1A	call rax
+
+SYSTEM SPECS:
+	OS: Windows
+	CPU: Stand-in CPU
+	PHYSICAL MEMORY: 40.00 GB/63.00 GB
+	PROCESS MEMORY: Working Set: 7000.00 MB, Private: 9000.00 MB, Peak: 8000.00 MB
+	GPU MEMORY: 1.00/30.00 GB
+
+REGISTERS:
+	RAX 0x0
+	RCX 0x26F554CD4E0      (TESObjectREFR*) [0xFE2FB813] ("DynDOLOD.esp")
+		Object Reference: None
+		ParentCell: None
+		Modified by: Environs - Tundra Farmhouse.esp -> DynDOLOD.esp
+	RDX 0x1
+
+STACK:
+	RSP+0 0x0
+	RSP+8 0x1
+
+MODULES:
+	SkyrimSE.exe 0x7FF700000000
+
+SKSE PLUGINS:
+	StandIn.dll v1
+
+PLUGINS:
+	Skyrim.esm
+	DynDOLOD.esp
