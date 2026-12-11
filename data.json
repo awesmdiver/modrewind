@@ -1,9 +1,107 @@
 {
   "downloadUrl": "https://github.com/awesmdiver/modrewind/releases/latest",
-  "items": [],
-  "latestBuild": "",
+  "items": [
+    {
+      "area": "Tray",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-282f333d7a70",
+      "look": "Start ModRewind, right-click the icon by the clock to open it, then close the page -> the icon appears in the tray and ModRewind keeps running.",
+      "title": "System tray"
+    },
+    {
+      "area": "Game plugin",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-c3a1c2265b99",
+      "look": "With the plugin installed, play Skyrim and quit -> that run shows up in the history.",
+      "title": "Game plugin records runs"
+    },
+    {
+      "area": "History",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-b28197f5b9b2",
+      "look": "Close Skyrim, keep Vortex open, and press **Undo** on a small recent change -> the mod returns to its previous state and the undo appears in the history.",
+      "title": "Undo a mod change"
+    },
+    {
+      "area": "See why",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-3b9d87aac4df",
+      "look": "After a crash, open **See why** on that run -> it shows the likely mod, the crash type, and what changed on the files it names.",
+      "title": "See why crash clues"
+    },
+    {
+      "area": "Notices",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-08819732d003",
+      "look": "Crash Skyrim (or end it from Task Manager) -> one notice appears with a button that opens **See why** for that crash.",
+      "title": "Crash notice"
+    },
+    {
+      "area": "See why",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-4cbc8b3e3805",
+      "look": "If Skyrim freezes -> ModRewind notices and offers **See why** with what the game was doing (report any false alarms).",
+      "title": "Freeze clues"
+    },
+    {
+      "area": "See why",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-267ce0c3ecd6",
+      "look": "In **See why**, press **Ask your AI**, then **Download** -> you get one text file for an AI chat; check that it has no keys or passwords.",
+      "title": "Ask your AI report"
+    },
+    {
+      "area": "Send logs",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-1ec1ffb6f3c9",
+      "look": "Press **Send logs** (in **See why** or the link at the bottom of the history) -> you get a report file and a button that opens a new GitHub issue.",
+      "title": "Send logs"
+    },
+    {
+      "area": "See why",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-f4b09e7a0f4e",
+      "look": "After a crash or stutter, open **See why** -> it lists the programs that were busy then; check that the names match your PC.",
+      "title": "Other busy programs"
+    },
+    {
+      "area": "Help",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-269e9eb0705f",
+      "look": "If Windows isn't saving crash data for Skyrim -> ModRewind says so and shows how to turn it on (otherwise you see nothing).",
+      "title": "Windows crash data warning"
+    },
+    {
+      "area": "Header",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-1d75ee1b8e7c",
+      "look": "Click **Become a beta tester** in the header -> the tester page opens; once approved the header says **Hi <name>, thanks for testing!** with **Review build**.",
+      "title": "Tester page link"
+    },
+    {
+      "area": "Installer",
+      "change": "new",
+      "firstIn": "1.0.0-test1",
+      "id": "t-1f354ef37605",
+      "look": "Run the installer -> after the Vortex Bridge page there is an **Install the game plugin** page with a **Show the plugin** button that opens the folder with the zip.",
+      "title": "Installer: game plugin step"
+    }
+  ],
+  "latestBuild": "1.0.0-test1",
   "project": "ModRewind",
   "repo": "awesmdiver/modrewind",
   "schema": 1,
-  "updatedAt": "2026-12-11T19:53:13Z"
+  "testerNote": "- This is the **first test build**. Report anything odd or any screen that looks off.\n- Install `ModRewind_1.0.0.zip` from the release with your mod manager like any mod (**Show the plugin** shows where it is).\n- **Undo** works with Vortex only for now and changes your mods. Close Skyrim first, and start with a small change.",
+  "updatedAt": "2026-12-11T20:56:22Z"
 }
