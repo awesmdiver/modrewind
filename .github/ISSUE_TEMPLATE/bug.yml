@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in a test build doesn't work the way it should.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Item
+      description: Filled in for you when you come from the tester page.
+  - type: input
+    id: first_in
+    attributes:
+      label: First in build
+      description: Filled in for you when you come from the tester page.
+  - type: input
+    id: build
+    attributes:
+      label: Which build are you on?
+      description: For example 5.1.0-test7.
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead. Please don't paste keys, personal details or logs with secrets. This report is public.
+    validations:
+      required: true
