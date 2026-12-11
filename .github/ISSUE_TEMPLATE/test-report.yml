@@ -1,0 +1,12 @@
+name: Test results
+description: Your results from the tester page. Normally filled in for you.
+title: "Test results: "
+labels: ["test-report"]
+body:
+  - type: textarea
+    id: report
+    attributes:
+      label: Results
+      description: Leave this as it is. It is read by a program. Reports are public and show your GitHub name.
+    validations:
+      required: true
