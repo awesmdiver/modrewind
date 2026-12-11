@@ -1,0 +1,12 @@
+name: Join the testers
+description: Your join request from the tester page. Normally filled in for you.
+title: "Join request: "
+labels: ["join-tester"]
+body:
+  - type: textarea
+    id: join
+    attributes:
+      label: Join request
+      description: Leave this as it is. It is read by a program. Join requests are public and show your GitHub name.
+    validations:
+      required: true
