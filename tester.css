@@ -228,6 +228,9 @@ h2:focus { outline:none; }
 .check { font-size:13px; min-height:20px; color:var(--muted); }
 .check.ok { color:var(--ok); font-weight:600; }
 .check.warn { color:var(--warn); }
+/* The Welcome back card: their saved details, in a quiet strip. */
+.who { margin:4px 0 14px; padding:10px 14px; border-radius:8px; background:var(--surface-2); border:1px solid var(--border); overflow-wrap:anywhere; }
+.who b { color:var(--text); }
 .quiet { background:var(--banner); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:13px; color:var(--muted); margin-bottom:12px; }
 .input { min-width:0; }
 @media (max-width:640px) { .build-field { flex-basis:100%; } .bar { flex-wrap:wrap; } .check-row { min-height:64px; } .w-err { min-height:40px; } }
