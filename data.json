@@ -102,6 +102,6 @@
   "project": "ModRewind",
   "repo": "awesmdiver/modrewind",
   "schema": 1,
-  "testerNote": "- This is the **first test build**. Report anything odd or any screen that looks off.\n- Install `ModRewind_1.0.0.zip` from the release with your mod manager like any mod (**Show the plugin** shows where it is).\n- **Undo** works with Vortex only for now and changes your mods. Close Skyrim first, and start with a small change.",
-  "updatedAt": "2026-12-11T20:56:22Z"
+  "testerNote": "This is the **first test build**. Report anything odd or any screen that looks off.\n- Install `ModRewind_1.0.0.zip` from the release with your mod manager like any mod (**Show the plugin** shows where it is).\n- Make sure to update the Vortex extension, vortex-bridge.zip too.\n- **Undo** works with Vortex only for now and changes your mods. Close Skyrim first, and start with a small change.",
+  "updatedAt": "2026-12-12T00:09:52Z"
 }
