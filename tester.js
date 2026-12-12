@@ -786,7 +786,30 @@
     return (next[step] && next[step][action]) || step;
   }
 
+  /** Who this person is, kept once for every project (the tester pages share one address, so one browser key): "tester:me". Untrusted data:
+   *  one line of plain text each, capped, never HTML. Gives { first, discord, github } or null when it cannot be used to join (no first
+   *  name, or no GitHub name that could be real). */
+  function parseMe(raw) {
+    var o;
+    try { o = JSON.parse(raw || ""); } catch (e) { return null; }
+    if (!o || typeof o !== "object") return null;
+    var me = { first: cleanField(o.first, 40), discord: cleanField(o.discord, 40), github: cleanField(o.github, 80) };
+    return me.first && isGithubName(me.github) ? me : null;
+  }
+
+  /** What is saved under "tester:me", or "" when these details could not join anything. */
+  function buildMe(first, discord, github) {
+    var me = { first: cleanField(first, 40), discord: cleanField(discord, 40), github: cleanField(github, 80) };
+    return me.first && isGithubName(me.github) ? JSON.stringify(me) : "";
+  }
+
+  /** "again" (the Welcome back card) when this browser knows the person, else "ask" (the first screen, as ever). */
+  function welcomeStep(me) {
+    return me ? "again" : "ask";
+  }
+
   var api = {
+    parseMe: parseMe, buildMe: buildMe, welcomeStep: welcomeStep,
     joinSent: joinSent, joinOffered: joinOffered, startView: startView, parseCodes: parseCodes, fieldFromHash: fieldFromHash,
     normalizeCode: normalizeCode, codeFromHash: codeFromHash,isGithubName: isGithubName, buildJoinBody: buildJoinBody,
     buildJoinLink: buildJoinLink, buildJoinMessage: buildJoinMessage, checkGithubName: checkGithubName, joinStep: joinStep, cleanDiscord: cleanDiscord, discordLine: discordLine, cleanInstallId: cleanInstallId, idFromHash: idFromHash, cleanField: cleanField, canSendJoin: canSendJoin, hasDetails: hasDetails, productName: productName,
@@ -1445,7 +1468,7 @@
   }
 
   function setStep(step) {
-    ["ask", "name", "nogh"].forEach(function (s) { $("w-" + s).hidden = s !== step; });
+    ["ask", "name", "nogh", "again"].forEach(function (s) { $("w-" + s).hidden = s !== step; });
     if (step === "name") { updateSend(); $("gh-name").focus(); }
     if (step === "nogh") setSignupPrimary(1);
   }
@@ -1499,10 +1522,45 @@
     finishWelcome(false);
   }
 
+  // The person this browser already knows, kept once for every project.
+  var ME = "tester:me";
+  function knownMe() { return parseMe(store.get(ME)); }
+  function rememberMe(first, discord, github) {
+    var v = buildMe(first, discord, github);
+    if (v) store.set(ME, v);
+  }
+
+  // The Welcome back card: their own saved details, written as text nodes. Join as <first name> opens the same pre-filled GitHub request.
+  function renderAgain(me) {
+    $("a-product").textContent = productName(data.project);
+    var who = $("a-who");
+    who.textContent = "";
+    who.appendChild(el("b", null, me.first));
+    who.appendChild(document.createTextNode(" \u00b7 GitHub "));
+    who.appendChild(el("b", null, me.github));
+    if (me.discord) {
+      who.appendChild(document.createTextNode(" \u00b7 Discord "));
+      who.appendChild(el("b", null, me.discord));
+    }
+    $("a-code").value = $("join-code").value;
+    $("a-join").textContent = "Join as " + me.first + " \u2197";
+    updateAgain(me);
+  }
+
+  function updateAgain(me) {
+    var link = buildJoinLink(data, me.github, codeNow(), { first: me.first, discord: me.discord, id: installId });
+    var a = $("a-join");
+    if (link) { a.href = link; a.removeAttribute("aria-disabled"); }
+    else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); }
+  }
+
   function openWelcome() {
-    setStep("ask");
+    var me = knownMe();
+    setStep(welcomeStep(me));
+    if (me) renderAgain(me);
     $("w-err").textContent = "";
     show("welcome");
+    if (me) { $("again-title").focus(); return; }
     $(!cleanField($("w-first").value) ? "w-first" : !cleanField($("w-discord").value) ? "w-discord" : "welcome-title").focus();
   }
 
@@ -1630,6 +1688,8 @@
     installId = idFromHash(root.location.hash) || cleanInstallId(store.get("tester:id:" + data.project) || "");
     if (installId) store.set("tester:id:" + data.project, installId);
     initWho();
+    // A browser that sent a join request before the details were kept once: keep them now.
+    if (!knownMe() && hasSentJoin()) rememberMe(store.get(whoKey("first")), store.get(whoKey("discord")), store.get(nameKey()));
     var savedName = store.get(nameKey()) || "";
     if (isGithubName(savedName)) { $("gh-name").value = savedName; onNameInput(); }
     renderDiscordLine();
@@ -1638,6 +1698,22 @@
     $("w-no").addEventListener("click", function () { answerAsk("no"); });
     $("w-skip").addEventListener("click", skipWelcome);
     $("w-skip2").addEventListener("click", skipWelcome);
+    $("a-skip").addEventListener("click", skipWelcome);
+    $("a-code").addEventListener("input", function () {
+      $("join-code").value = $("a-code").value;
+      var me = knownMe();
+      if (me) updateAgain(me);
+      resetCopied();
+    });
+    $("a-other").addEventListener("click", function () {
+      store.set(ME, "");
+      setStep("ask");
+      $(!cleanField($("w-first").value) ? "w-first" : !cleanField($("w-discord").value) ? "w-discord" : "welcome-title").focus();
+    });
+    $("a-join").addEventListener("click", function (e) {
+      if ($("a-join").getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+      sentJoin(true);
+    });
     $("w-back").addEventListener("click", function () { setStep(joinStep("name", "back")); });
     $("w-back2").addEventListener("click", function () { setStep(joinStep("nogh", "back")); });
     $("gh-signup").addEventListener("click", function () { setSignupPrimary(2); });
@@ -1655,6 +1731,7 @@
     // The link opens GitHub in a new tab; this page moves on to the list so it is waiting when they tab back.
     $("join-send").addEventListener("click", function (e) {
       if ($("join-send").getAttribute("aria-disabled") === "true" || !$("join-send").getAttribute("href")) { e.preventDefault(); return; }
+      rememberMe($("w-first").value, $("w-discord").value, $("gh-name").value.trim());
       sentJoin(true);
     });
     $("copy-join").addEventListener("click", copyJoinMessage);
