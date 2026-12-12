@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'none'; base-uri 'none'; form-action 'none'" />
 <title>Tester page</title>
-<link rel="stylesheet" href="tester.css?v=a2a9131b" />
+<link rel="stylesheet" href="tester.css?v=02a408ce" />
 </head>
 <body>
 <div id="pin" class="pin">
@@ -51,6 +51,22 @@
 
   <div id="view-welcome" hidden>
     <div class="card welcome">
+      <div id="w-again" hidden>
+        <h2 id="again-title" tabindex="-1">Welcome back to the <span id="a-product">this project</span> beta!</h2>
+        <div class="muted w-sub">Join with the details you gave before.</div>
+        <div id="a-who" class="who"></div>
+        <div class="code-row">
+          <label class="muted" for="a-code">Invite code <span class="tiny">(optional)</span></label>
+          <input id="a-code" class="input code" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Leave blank if you don't have one" />
+        </div>
+        <div class="actions">
+          <a id="a-join" class="btn primary" target="_blank" rel="noopener noreferrer" aria-disabled="true">Join as you ↗</a>
+          <button id="a-other" class="btn" type="button">Use different details</button>
+          <span class="grow"></span>
+          <button id="a-skip" class="btn link" type="button">Skip for now</button>
+        </div>
+      </div>
+
       <div id="w-ask">
         <h2 id="welcome-title" tabindex="-1">Welcome to the <span id="w-product">this project</span> beta!</h2>
         <div class="muted w-sub">Thanks for helping test <span id="w-long">this project</span>—your feedback directly shapes how it runs before release. Confirm your details below to get started.</div>
@@ -180,7 +196,7 @@
   <button id="send" class="btn primary" type="button">Send my results</button>
 </footer>
 
-<script src="note.js?v=a2a9131b"></script>
-<script src="tester.js?v=a2a9131b"></script>
+<script src="note.js?v=02a408ce"></script>
+<script src="tester.js?v=02a408ce"></script>
 </body>
 </html>
